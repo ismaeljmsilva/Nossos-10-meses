@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060c">
+<title>Ismael & Maria Ketylly | Nossa história</title>
+<style>
+:root{
+  --bg:#07060c;--pink:#ff4f9a;--pink2:#ff9bc5;--rose:#c82b78;
+  --white:#fff4fa;--muted:#c8b5c2;--line:rgba(255,151,198,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+#universe{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2}
+section{width:min(100% - 36px,850px);margin:auto}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 0 60px;position:relative}
+.kicker{font:10px/1.5 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--pink2)}
+.hero h1{font-size:clamp(42px,10vw,82px);line-height:.98;font-weight:normal;margin:24px 0 15px;text-shadow:0 0 35px #ff4f9a42}
+.hero h1 span{display:block;color:var(--pink2);font-style:italic}
+.hero p{max-width:480px;margin:0 auto;color:#d9c8d3;line-height:1.8;font-size:16px}
+.smallline{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--pink),transparent);margin:28px auto}
+.pill{display:inline-flex;align-items:center;gap:9px;color:#ffd8e9;border:1px solid var(--line);border-radius:99px;padding:10px 15px;font:11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;background:#ffffff08}
+.primary{margin-top:30px;border:1px solid #ffb0d0;background:linear-gradient(135deg,#ffb5d2,#ed4e94 70%,#b92369);color:#260c1a;border-radius:99px;padding:16px 25px;font: bold 13px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 0 35px #ff4f9a3d;cursor:pointer;transition:.25s}
+.primary:active{transform:scale(.97)}
+.scrollhint{position:absolute;bottom:25px;left:0;right:0;color:#9c8292;font:9px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+.content{display:none;padding:30px 0 90px}
+.content.show{display:block;animation:appear 1s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.sectionhead{text-align:center;padding:55px 0 25px}
+.sectionhead h2{font-size:clamp(30px,7vw,48px);font-weight:normal;margin:13px 0;color:#ffe8f2}
+.sectionhead p{color:var(--muted);line-height:1.7}
+.panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#ffffff0c,#ff5b9b08);box-shadow:0 18px 70px #0008;backdrop-filter:blur(12px);padding:clamp(22px,5vw,38px);margin:18px 0}
+.heartstage{height:300px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.heartstage canvas{position:absolute;width:100%;height:100%;inset:0}
+.heartcaption{position:relative;text-align:center;text-shadow:0 2px 18px #000}
+.heartcaption strong{display:block;color:#ffd8e9;font-size:25px;font-weight:normal;font-style:italic}
+.heartcaption span{font:9px Arial,sans-serif;letter-spacing:3px;color:#eaa4c4;text-transform:uppercase}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.unit{text-align:center;padding:17px 5px;border:1px solid #ff9bc522;background:#ff9bc50b;border-radius:16px}
+.unit b{display:block;color:#ffd4e6;font-size:clamp(23px,6vw,34px);font-weight:normal}
+.unit small{display:block;margin-top:7px;color:#bca7b5;font:9px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.note{text-align:center;color:#bfa9b8;font:11px Arial,sans-serif;line-height:1.7;margin:15px 0 0}
+.lettertop{text-align:center;margin-bottom:25px}
+.lettertop .tiny{color:var(--pink2);font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
+.lettertop h2{font-size:35px;font-weight:normal;margin:12px 0}
+.letterbody{font-size:17px;line-height:1.95;color:#e9dce4}
+.letterbody p{margin:0 0 18px}
+.signature{text-align:right;color:#ff9bc5;font-style:italic;font-size:21px;margin-top:30px}
+.musicbox{display:grid;grid-template-columns:54px 1fr;gap:15px;align-items:center}
+.disc{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#150c15 0 18%,#ff8cba 19% 23%,#21101c 24% 60%,#f5a5c7 61% 64%,#2b1324 65%);box-shadow:0 0 22px #ff4f9a45;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.musicbox h3{margin:0 0 5px;font-weight:normal;font-size:18px}
+.musicbox p{margin:0;color:#bcaab6;font:11px Arial,sans-serif}
+.musicbutton{margin-top:18px;width:100%;border:1px solid #ff9bc544;border-radius:14px;padding:14px;background:#ff6ca31a;color:#ffd8e9;font:12px Arial,sans-serif;letter-spacing:.7px;cursor:pointer}
+.player{display:none;margin-top:16px;overflow:hidden;border-radius:14px}
+.player.show{display:block}
+.player iframe{display:block;width:100%;height:190px;border:0}
+.outro{text-align:center;padding:45px 15px 30px}
+.outro h2{font-size:clamp(32px,8vw,52px);font-weight:normal;color:#ff9bc5;margin:12px 0}
+.outro p{color:#d7c4d0;line-height:1.8}
+.finalbtn{margin-top:18px}
+.finalmessage{display:none;margin:22px auto 0;max-width:500px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#ff4f9a10;line-height:1.8;color:#ffe6f0}
+.finalmessage.show{display:block;animation:appear .7s ease both}
+footer{text-align:center;color:#796776;font:10px Arial,sans-serif;letter-spacing:1px;padding:35px 0 15px}
+.float{position:fixed;bottom:-35px;z-index:3;pointer-events:none;color:#ff85b6;text-shadow:0 0 12px #ff4f9a;animation:floatup linear forwards}
+@keyframes floatup{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:520px){section{width:min(100% - 28px,850px)}.hero{min-height:94svh}.counter{gap:7px}.unit{padding:14px 2px}.heartstage{height:260px}.letterbody{font-size:16px}.player iframe{height:180px}}
+</style>
+</head>
+<body>
+<canvas id="universe"></canvas><div class="noise"></div>
+<main>
+<section class="hero" id="intro">
+  <div>
+    <div class="pill">✦ uma surpresa só nossa ✦</div>
+    <h1>Ismael <span>&</span> Maria Ketylly</h1>
+    <div class="smallline"></div>
+    <p>Tem histórias que começam com um simples encontro e, sem fazer barulho, passam a morar no coração. Essa aqui é a nossa.</p>
+    <button class="primary" id="openBtn">ABRIR NOSSA HISTÓRIA&nbsp; ♥</button>
+    <div class="scrollhint">feito especialmente para você · 28.02.2026</div>
+  </div>
+</section>
+
+<div class="content" id="content">
+<section>
+  <div class="sectionhead">
+    <div class="kicker">desde 28 de fevereiro de 2026</div>
+    <h2>O nosso universo particular</h2>
+    <p>No meio de tanta gente e tantos caminhos, a vida cruzou os nossos.</p>
+  </div>
+  <div class="panel">
+    <div class="heartstage"><canvas id="heartCanvas"></canvas><div class="heartcaption"><strong>Você & eu</strong><span>uma história em construção</span></div></div>
+    <div class="counter">
+      <div class="unit"><b id="days">0</b><small>Dias</small></div>
+      <div class="unit"><b id="hours">00</b><small>Horas</small></div>
+      <div class="unit"><b id="minutes">00</b><small>Minutos</small></div>
+      <div class="unit"><b id="seconds">00</b><small>Segundos</small></div>
+    </div>
+    <p class="note">Cada segundo é mais um pedacinho da nossa história. ♥</p>
+  </div>
+</section>
+
+<section>
+  <div class="sectionhead">
+    <div class="kicker">algumas palavras do coração</div>
+    <h2>Uma carta para você</h2>
+  </div>
+  <article class="panel">
+    <div class="lettertop"><div class="tiny">para minha pessoa especial</div><h2>Maria, meu amor...</h2><div class="smallline"></div></div>
+    <div class="letterbody">
+      <p>Eu queria conseguir colocar em palavras tudo o que você significa para mim. Talvez nenhuma frase seja grande o bastante, mas ainda assim quero tentar.</p>
+      <p>Desde 28 de fevereiro de 2026, tenho a felicidade de dividir com você uma parte da minha caminhada. A nossa história é feita de momentos, conversas, risadas, aprendizados e lembranças que têm um lugar especial em mim.</p>
+      <p>Você se tornou alguém muito importante. Gosto de ter você nos meus dias, de imaginar os planos que ainda podemos realizar e de pensar em tudo que ainda vamos viver.</p>
+      <p>Eu sei que nenhum relacionamento é feito só de dias perfeitos. O que importa é o carinho, o respeito, a parceria e a vontade de continuar construindo algo bonito, mesmo quando surgirem desafios.</p>
+      <p>Quero continuar escolhendo você, cuidando de nós e valorizando cada detalhe da nossa história. Que Deus abençoe nossos passos e permita que a gente tenha muitos motivos para agradecer e sorrir.</p>
+      <p>Obrigado por ser você e por fazer parte da minha vida. Essa surpresa é simples perto do que sinto, mas foi preparada com muito amor.</p>
+    </div>
+    <div class="signature">Com amor, Ismael. ♥</div>
+  </article>
+</section>
+
+<section>
+  <div class="sectionhead"><div class="kicker">a trilha desse pedacinho da vida</div><h2>Nossa música</h2><p>Deixa essa canção acompanhar a leitura. ♥</p></div>
+  <div class="panel">
+    <div class="musicbox"><div class="disc">♫</div><div><h3>Perai</h3><p>Jean Paulo Campos · nossa trilha</p></div></div>
+    <button class="musicbutton" id="musicBtn">▶ TOCAR NOSSA MÚSICA</button>
+    <div class="player" id="player"><iframe id="yt" title="Perai - Jean Paulo Campos" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="note">Se a música não começar automaticamente, aperte play no próprio player. O Safari pode exigir esse toque.</p>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="kicker">e antes de terminar...</div>
+  <h2>Tem uma última coisa.</h2>
+  <p>Quero que você nunca esqueça o quanto é especial para mim.</p>
+  <button class="primary finalbtn" id="finalBtn">DESCOBRIR ♥</button>
+  <div class="finalmessage" id="finalMessage">
+    Eu amo você, Maria Ketylly! ❤️<br>
+    Que essa seja apenas uma das muitas datas que ainda vamos comemorar. Obrigado por escrever essa história comigo. Você é muito especial para mim.
+  </div>
+</section>
+<footer>FEITO COM AMOR POR ISMAEL · 28.02.2026</footer>
+</div>
+</main>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const start=new Date(2026,1,28,0,0,0).getTime();
+  $('openBtn').addEventListener('click',()=>{
+    $('intro').style.display='none';
+    $('content').classList.add('show');
+    window.scrollTo(0,0);
+    counter();setInterval(counter,1000);
+    hearts();
+  });
+  function counter(){
+    let ms=Math.max(0,Date.now()-start);
+    const d=Math.floor(ms/86400000);ms%=86400000;
+    const h=Math.floor(ms/3600000);ms%=3600000;
+    const m=Math.floor(ms/60000);const s=Math.floor((Date.now()-start)/1000)%60;
+    $('days').textContent=d;$('hours').textContent=String(h).padStart(2,'0');
+    $('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0');
+  }
+  $('musicBtn').addEventListener('click',()=>{
+    $('player').classList.add('show');
+    $('yt').src='https://www.youtube.com/embed/LRHgFClcz1s?autoplay=1&playsinline=1&rel=0';
+    $('musicBtn').textContent='♫ PLAYER DA NOSSA MÚSICA';
+  });
+  $('finalBtn').addEventListener('click',()=>{
+    $('finalMessage').classList.add('show');$('finalBtn').style.display='none';hearts();
+  });
+  function hearts(){
+    for(let i=0;i<15;i++){
+      const el=document.createElement('span');el.className='float';el.textContent=Math.random()>.5?'♥':'✦';
+      el.style.left=(Math.random()*96)+'vw';el.style.fontSize=(12+Math.random()*19)+'px';
+      el.style.animationDuration=(5+Math.random()*4)+'s';document.body.appendChild(el);
+      setTimeout(()=>el.remove(),9500);
+    }
+  }
+  // Fundo estrelado com pontos em movimento
+  const bg=$('universe'),ctx=bg.getContext('2d');let stars=[];
+  function resize(){bg.width=innerWidth*devicePixelRatio;bg.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(130,Math.floor(innerWidth/3))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.2,a:Math.random(),v:Math.random()*.012+.003}));}
+  function sky(){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.a+=s.v;if(s.a>1||s.a<.15)s.v*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(255,190,220,'+Math.max(.12,s.a)+')';ctx.fill();});requestAnimationFrame(sky);}
+  addEventListener('resize',resize);resize();sky();
+  // Coração de partículas, desenhado no canvas sem bibliotecas externas
+  const hc=$('heartCanvas'),hctx=hc.getContext('2d');let particles=[];
+  function heartResize(){
+    const r=hc.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+    hc.width=r.width*dpr;hc.height=r.height*dpr;hctx.setTransform(dpr,0,0,dpr,0,0);
+    particles=Array.from({length:850},(_,i)=>{
+      const t=Math.random()*Math.PI*2;
+      const x=16*Math.pow(Math.sin(t),3);
+      const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+      const scale=Math.sqrt(Math.random());
+      return {x:x*scale,y:y*scale,phase:Math.random()*6.28,size:Math.random()*1.5+.35,alpha:.25+Math.random()*.7};
+    });
+  }
+  function drawHeart(time){
+    const w=hc.clientWidth,h=hc.clientHeight;hctx.clearRect(0,0,w,h);
+    const scale=Math.min(w/39,h/34)*.82,beat=1+Math.sin(time*.002)*.025,cx=w/2,cy=h/2;
+    particles.forEach(p=>{
+      const tw=.5+.5*Math.sin(time*.002+p.phase);
+      const x=cx+p.x*scale*beat,y=cy+p.y*scale*beat;
+      hctx.beginPath();hctx.arc(x,y,p.size*(.7+tw*.6),0,Math.PI*2);
+      hctx.fillStyle='rgba(255,'+(90+Math.floor(tw*90))+','+(155+Math.floor(tw*70))+','+(p.alpha*(.35+tw*.65))+')';hctx.fill();
+    });
+    requestAnimationFrame(drawHeart);
+  }
+  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!hc.dataset.started){hc.dataset.started='1';heartResize();drawHeart(0);}});
+  observer.observe(hc);addEventListener('resize',()=>{if(hc.dataset.started)heartResize();});
+})();
+</script>
+</body>
+</html>
