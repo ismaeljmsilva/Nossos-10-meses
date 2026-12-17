@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b13">
+  <title>Para Maria Ketylly ❤️</title>
+  <style>
+    :root { --pink:#ff7eae; --soft:#ffd4e4; --bg:#100b13; --panel:#1c121e; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:#fff4f8;
+      font-family: Georgia, 'Times New Roman', serif;
+      background: radial-gradient(ellipse at top, #392033 0%, #1a111d 43%, var(--bg) 100%);
+      overflow-x:hidden;
+    }
+    .stars { position:fixed; inset:0; pointer-events:none; opacity:.55;
+      background-image:radial-gradient(2px 2px at 20% 30%,#fff 45%,transparent 55%),
+      radial-gradient(1px 1px at 70% 20%,#ffd4e4 45%,transparent 55%),
+      radial-gradient(1.5px 1.5px at 85% 65%,#fff 45%,transparent 55%),
+      radial-gradient(1px 1px at 35% 80%,#ffd4e4 45%,transparent 55%);
+      background-size:230px 230px; }
+    main { position:relative; z-index:1; width:min(92%,680px); margin:0 auto; padding:54px 0 70px; }
+    .screen { min-height:calc(100vh - 124px); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+    .eyebrow { color:var(--pink); letter-spacing:4px; text-transform:uppercase; font:11px Arial,sans-serif; }
+    h1 { font-size:clamp(2.4rem,9vw,4.5rem); line-height:1.08; font-weight:normal; margin:18px 0 12px; }
+    h1 span { color:var(--pink); }
+    p { line-height:1.75; color:#e8d9e1; font-size:1.05rem; }
+    .sub { max-width:440px; margin:0 auto 30px; }
+    button { border:0; border-radius:999px; padding:15px 25px; color:#291421; background:linear-gradient(120deg,#ffd4e4,#ff86b4); font-weight:bold; font-size:15px; cursor:pointer; box-shadow:0 8px 28px #ff7eae35; }
+    button:active { transform:scale(.98); }
+    .hidden { display:none !important; }
+    .card { background:#ffffff0b; border:1px solid #ffb6d12b; border-radius:22px; padding:28px 24px; box-shadow:0 18px 55px #0005; backdrop-filter:blur(8px); }
+    .content { text-align:center; }
+    .heart { color:var(--pink); font-size:30px; margin:12px 0; animation:pulse 1.7s infinite; }
+    @keyframes pulse { 50% { transform:scale(1.18); } }
+    .counter { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:22px 0 30px; }
+    .unit { min-width:78px; padding:13px 10px; border-radius:15px; background:#ffb6d112; border:1px solid #ffb6d128; }
+    .unit strong { display:block; color:var(--soft); font-size:1.7rem; font-weight:normal; }
+    .unit small { color:#cbb9c4; font:10px Arial,sans-serif; letter-spacing:1px; text-transform:uppercase; }
+    .letter { text-align:left; white-space:normal; }
+    .letter p { font-size:1.02rem; }
+    .signature { text-align:right; color:var(--pink); font-style:italic; }
+    .final { margin-top:22px; padding:24px; border-radius:18px; background:#ff7eae12; border:1px solid #ff7eae33; }
+    .final h2 { color:var(--pink); font-weight:normal; }
+    footer { text-align:center; color:#927e8b; font:11px Arial,sans-serif; margin-top:38px; }
+    #musicFrame { width:1px; height:1px; position:absolute; left:-9999px; }
+    .float-heart { position:fixed; bottom:-30px; color:#ff91ba; opacity:.65; pointer-events:none; animation:rise 6s linear forwards; z-index:0; }
+    @keyframes rise { to { transform:translateY(-110vh) rotate(25deg); opacity:0; } }
+    @media (max-width:420px) { main{padding-top:30px} .card{padding:23px 18px} .unit{min-width:68px} }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main>
+    <section class="screen" id="intro">
+      <div class="eyebrow">Uma surpresa feita com amor</div>
+      <h1>Para você,<br><span>Maria Ketylly</span> ❤️</h1>
+      <p class="sub">Preparei um cantinho especial para lembrar um pouquinho da nossa história.</p>
+      <button id="openBtn" type="button">Abrir minha surpresa ❤️</button>
+      <footer>28 de fevereiro de 2026 · Nossa história</footer>
+    </section>
+
+    <section id="loveContent" class="hidden">
+      <div class="content">
+        <div class="eyebrow">Desde que tudo começou</div>
+        <h1>Eu escolheria<br><span>você de novo.</span></h1>
+        <div class="heart">♥</div>
+        <p>Cada dia da nossa história merece ser lembrado.</p>
+        <div class="counter" aria-label="Tempo desde 28 de fevereiro de 2026">
+          <div class="unit"><strong id="days">0</strong><small>Dias</small></div>
+          <div class="unit"><strong id="hours">0</strong><small>Horas</small></div>
+          <div class="unit"><strong id="minutes">0</strong><small>Minutos</small></div>
+          <div class="unit"><strong id="seconds">0</strong><small>Segundos</small></div>
+        </div>
+      </div>
+
+      <article class="card letter">
+        <div class="eyebrow">Uma cartinha para você</div>
+        <h2 style="font-weight:normal;text-align:center;color:#ffd4e4">Maria, meu amor...</h2>
+        <p>Às vezes é difícil encontrar palavras para explicar o quanto alguém se tornou importante. Mas eu quero que você saiba que sou feliz por ter você na minha vida.</p>
+        <p>Desde 28 de fevereiro de 2026, a nossa história ganhou um significado especial. São momentos, conversas, risadas, aprendizados e lembranças que guardo com muito carinho.</p>
+        <p>Não prometo que todos os dias serão perfeitos, mas prometo continuar valorizando o que estamos construindo, cuidando do nosso carinho e escolhendo estar ao seu lado.</p>
+        <p>Obrigado por ser você, por fazer parte da minha vida e por escrever essa história comigo. Que ainda venham muitos capítulos, muitas conquistas e motivos para sorrirmos juntos.</p>
+        <p class="signature">Com todo o meu amor,<br>Ismael ❤️</p>
+      </article>
+
+      <div class="content final">
+        <div class="eyebrow">E tem mais uma coisinha...</div>
+        <h2>Uma última surpresa ❤️</h2>
+        <p>Tem uma coisa que eu quero te lembrar sempre:</p>
+        <button id="surpriseBtn" type="button">Toque para descobrir ✨</button>
+        <div id="finalMessage" class="hidden">
+          <h2>Eu amo você, Maria! ❤️</h2>
+          <p>Que Deus continue cuidando de nós e da nossa história. Você é uma parte muito especial dos meus dias.</p>
+          <div class="heart">♥</div>
+        </div>
+      </div>
+      <footer>Feito com carinho por Ismael · Para Maria Ketylly</footer>
+    </section>
+  </main>
+
+  <div id="musicFrame" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      const startDate = new Date(2026, 1, 28, 0, 0, 0);
+      const intro = document.getElementById('intro');
+      const content = document.getElementById('loveContent');
+      const openBtn = document.getElementById('openBtn');
+      const surpriseBtn = document.getElementById('surpriseBtn');
+      const finalMessage = document.getElementById('finalMessage');
+
+      function updateCounter() {
+        let diff = Math.max(0, Date.now() - startDate.getTime());
+        const day = 86400000, hour = 3600000, minute = 60000;
+        const days = Math.floor(diff / day); diff %= day;
+        const hours = Math.floor(diff / hour); diff %= hour;
+        const minutes = Math.floor(diff / minute);
+        const seconds = Math.floor((Date.now() - startDate.getTime()) / 1000) % 60;
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = hours;
+        document.getElementById('minutes').textContent = minutes;
+        document.getElementById('seconds').textContent = seconds;
+      }
+
+      function startMusic() {
+        const holder = document.getElementById('musicFrame');
+        if (holder.dataset.started) return;
+        holder.dataset.started = 'yes';
+        const iframe = document.createElement('iframe');
+        iframe.title = 'Perai - Jean Paulo Campos';
+        iframe.allow = 'autoplay; encrypted-media';
+        iframe.src = 'https://www.youtube-nocookie.com/embed/LRHgFClcz1s?autoplay=1&loop=1&playlist=LRHgFClcz1s';
+        holder.appendChild(iframe);
+      }
+
+      openBtn.addEventListener('click', function () {
+        intro.classList.add('hidden');
+        content.classList.remove('hidden');
+        updateCounter();
+        window.setInterval(updateCounter, 1000);
+        startMusic();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      surpriseBtn.addEventListener('click', function () {
+        finalMessage.classList.remove('hidden');
+        surpriseBtn.classList.add('hidden');
+        for (let i = 0; i < 12; i++) {
+          const heart = document.createElement('span');
+          heart.className = 'float-heart';
+          heart.textContent = '♥';
+          heart.style.left = (Math.random() * 94 + 3) + 'vw';
+          heart.style.fontSize = (16 + Math.random() * 20) + 'px';
+          heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+          document.body.appendChild(heart);
+          window.setTimeout(() => heart.remove(), 7500);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
